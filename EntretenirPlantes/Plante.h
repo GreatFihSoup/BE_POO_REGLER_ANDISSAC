@@ -12,6 +12,7 @@ public:
     float maxTemp;
     float seuilLum; 
 
+    //constructeur
     Plante(string nom, float seuilHum, float minTemp, float maxTemp, float seuilLum);
 };
 
