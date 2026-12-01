@@ -1,11 +1,11 @@
 #ifndef CAPTEUR_H
 #define CAPTEUR_H
-#include "Peripherique.h"
+#include "../Peripherique.h"
 
 //Codes d'erreur
-#define Err_val_humidite  1
-#define Err_val_temp 2
-#define Err_val_lum 3
+#define ERR_VAL_HUM  1
+#define ERR_VAL_TEMP 2
+#define ERR_VAL_LUM 3
 
 class Capteur : public Peripherique {
 protected:

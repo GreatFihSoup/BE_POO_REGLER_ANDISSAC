@@ -1,6 +1,6 @@
 #ifndef CAPTEURLUMINOSITE_H
 #define CAPTEURLUMINOSITE_H
-#include "Capteur.h"
+#include "../capteur.h"
 #include <vector>
 using namespace std;
 

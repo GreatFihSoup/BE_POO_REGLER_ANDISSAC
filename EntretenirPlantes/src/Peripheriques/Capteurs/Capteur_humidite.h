@@ -1,10 +1,7 @@
 #ifndef CAPTEUR_HUMIDITE_H
 #define CAPTEUR_HUMIDITE_H
-#include "Capteur.h"
+#include "../capteur.h"
 #include "SHT31.h"
-
-const int Err_val_humidite = 1;
-const int Err_val_temp = 2;
 
 enum EtatSeuil {SEUIL_OK, HUMIDITE_BASSE, TEMP_BASSE, TEMP_HAUTE};
 
