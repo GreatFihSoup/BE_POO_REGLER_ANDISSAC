@@ -1,5 +1,14 @@
 #include "Buzzer.h"
-#define PIN_BUZZER 4
+
+Buzzer::Buzzer(int pin) : Peripherique(pin) {}
+
+void Buzzer::initialiser() {
+    pinMode(_pin, OUTPUT);
+}
+
+void Buzzer::arreter() { 
+    noTone(_pin); 
+}
 
 // tout va bien!
 void melodieVictoire() {

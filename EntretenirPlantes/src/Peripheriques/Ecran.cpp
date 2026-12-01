@@ -1,5 +1,7 @@
 #include "Ecran.h"
 
+Ecran::Ecran(int pin) : Peripherique(pin) {}
+
 void Ecran::initialiser() {
     lcd.begin(16, 2); //creer ecrans bonne dimension (16 colonnes et 2 lignes)
     creerEmojis(); // charge les 6 emojis dans memoire lcd
@@ -97,6 +99,12 @@ void Ecran::afficher(string ligne1, string ligne2) {
     lcd.print(ligne1.c_str()); //c_str() convertit string en char*
     lcd.setCursor(0, 1);
     lcd.print(ligne2.c_str());
+}
+
+void Ecran::afficherEmoji(int colonne, int ligne, byte emoji) {
+    lcd.clear();
+    lcd.setCursor(colonne, ligne);
+    lcd.write(emoji);
 }
 
 // Change la couleur de fond de l'ecran
