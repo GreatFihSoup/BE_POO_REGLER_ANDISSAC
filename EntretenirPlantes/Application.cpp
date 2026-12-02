@@ -5,25 +5,23 @@
  *********************************************************************/
 #include "Application.h"
 #include "ListePlantes.h"
-#include "src/Peripheriques/Capteurs/Capteur_humidite.h"
-#include "src/Peripheriques/Capteurs/Capteur_luminosite.h"
-#include "src/Peripheriques/Ecran.h"
-#include "src/Peripheriques/Buzzer.h"
-
-// Definir pin LED
-
+#include "Capteur_humidite.h"
+#include "Capteur_luminosite.h"
+#include "Ecran.h"
+#include "Buzzer.h"
 
 // Creation des peripheriques, faire fonction
-CapteurHumidite    CapteurHum(0);     // SHT31 sur I2C (broche non utilisee)
-CapteurLuminosite  CapteurLum(35);      // luminosite sur broche 35
-Ecran              Ecran(0);       // pin 0 = non utilise (LCD sur I2C)
-Buzzer             Buzzer(4); //   buzzer
+CapteurHumidite    CapteurHum(0,INPUT);     // SHT31 sur I2C (broche non utilisee)
+CapteurLuminosite  CapteurLum(35,INPUT);      // luminosite sur broche 35
+Ecran              Ecran(0,OUTPUT);       // pin 0 = non utilise (LCD sur I2C)
+Buzzer             Buzzer(4,OUTPUT); //   buzzer
+led                led(6,OUTPUT);
 
 // Compteur de cycles pour enregistrer nvlle valeur luminosite toutes les N boucles
 int cyclesLum = 0;
-#define Nmax_boucles 10 // toutes les 10 boucles (~50 secondes)
+#define Nmax_boucles 10 // toutes les 10 boucles (~50 secondes) //AUGMENTER ??
 
-// Messages de la plante selon son etat
+// Messages de la plante selon son etat -> A DEPLACER DANS ECRAN.CPP OU ETAT.CPP
 const char* msg_ok[]     = {"Je me sens bien!", "Merci !!", "Super forme !"};
 const char* msg_arrose[] = {"J'ai soif...", "Arrose-moi !", "Pitie..."};
 const char* msg_urgent[] = {"AU SECOURS !!!", "Je meurs...", "VITE !!"};
@@ -47,10 +45,6 @@ Application::~Application()
 
 void Application::init(void)
 {   
-    //mettre pin de la led en mode output 
-    led.initialiser();
-
-    // Initialisation des peripheriques 
     //initialise ecran et creer les emojis
     Ecran.initialiser();
 
@@ -78,7 +72,7 @@ try {
     cyclesLum++;
     if (cyclesLum >= Nmax_boucles) {
         CapteurLum.enregistrer();
-        cyclesLum = 0;rgb_lcd lcd;
+        cyclesLum = 0;
     }
 
     //On enregistre la moyenne des mesures de luminosite
@@ -87,7 +81,7 @@ try {
         // Determine letat d'humidite de la plante
     int nouvelEtatHum;
     if (hum < p.seuilHum / 2)  
-        nouvelEtatHum = ETAT_URGENT;
+        nouvelEtatHum = ETAT_URGENT; 
     else if (hum < p.seuilHum) 
         nouvelEtatHum = ETAT_ARROSE;
     else   
@@ -106,7 +100,7 @@ try {
         AncienEtatHum = nouvelEtatHum;
     }
 
-    // Choix du message (mis a jour uniquement au changement d'etat)
+    // Choix du message (mis a jsg = our uniquement au changement d'etat)
     if (changement) {
         int num = random(3); //CODE ARDUINO
         if (nouvelEtatHum == ETAT_OK) {   
@@ -122,15 +116,15 @@ try {
 
     // Couleur du fond selon l'etat
     if (nouvelEtatHum == ETAT_URGENT) {
-        digitalWrite(PIN_LED, HIGH); //CODE ARDUINO
+        led.ecrire(HIGH); //CODE ARDUINO
         Ecran.clignoter();
     } 
     else if (nouvelEtatHum == ETAT_ARROSE) {
-        digitalWrite(PIN_LED, HIGH); //CODE ARDUINO
+        led.ecrire(HIGH); //CODE ARDUINO
         Ecran.setCoulRouge();
     } 
     else {
-        digitalWrite(PIN_LED, LOW);
+        led.ecrire(LOW);
         Buzzer.arreter();
         Ecran.setCoulVert();
     }
@@ -168,7 +162,7 @@ try {
 } 
 
 catch (int erreur) {
-    digitalWrite(PIN_LED, HIGH); //CODE ARDUINO
+    led.ecrire(HIGH); //CODE ARDUINO
     Buzzer.alarmeUrgent();
     Ecran.setCoulRouge();
     switch (erreur) {

@@ -1,5 +1,6 @@
 #ifndef BUZZER_H
 #define BUZZER_H
+#include <arduino.h>
 
 class Buzzer : public Peripherique { //est un capteur donc herite de classe capteur 
 private : 

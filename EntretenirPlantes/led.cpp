@@ -1,7 +1,9 @@
 #include "led.h"
 
-led::led(int pin, etat e) : Peripherique(pin, e) {}
+led::led(int pin, etat e) : Peripherique(pin, e) {
+    pin_led= pin;
+}
 
-void ecrire (int pin, etat_led el) {
-    digitalWrite(pin, el); 
+void ecrire (etat_led el) {
+    digitalWrite(pin_led, el); 
 }

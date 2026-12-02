@@ -3,6 +3,7 @@
 
 class led : public Peripherique { //est un capteur donc herite de classe capteur 
 private : 
+    int pin_led=-1;
 
 public:
     enum etat_led {

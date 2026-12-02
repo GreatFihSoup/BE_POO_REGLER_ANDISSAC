@@ -12,13 +12,8 @@ public:
     float  seuilHum; // humidite minimum en %
     float minTemp; 
     float maxTemp;
-    float seuilLum; 
-
-    // Etats possibles de la plante : faire ENUM 
-    enum etat {
-        ETAT_OK, ETAT_ARROSE, ETAT_URGENT
-    }
-
+    float seuilLum;
+    
     //constructeur
     Plante(string nom, float seuilHum, float minTemp, float maxTemp, float seuilLum);
 };
