@@ -1,7 +1,7 @@
 #include "Capteur.h"
 
 //Constructeur : on initialise la broche et la valeur a 0
-Capteur::Capteur(int pin): Peripherique(pin) {
+Capteur::Capteur(int pin, etat e): Peripherique(pin, e) {
     valeur = 0;
 }
 

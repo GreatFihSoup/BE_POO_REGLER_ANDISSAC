@@ -1,72 +1,68 @@
 #include "Buzzer.h"
 
-Buzzer::Buzzer(int pin) : Peripherique(pin) {}
-
-void Buzzer::initialiser() {
-    pinMode(_pin, OUTPUT);
-}
+Buzzer::Buzzer(int pin, etat e) : Peripherique(pin, e) {}
 
 void Buzzer::arreter() { 
-    noTone(_pin); 
+    noTone(pin); 
 }
 
 // tout va bien!
 void melodieVictoire() {
-    tone(PIN_BUZZER, 262); 
+    tone(pin, 262); 
     delay(180); //Do
-    noTone(PIN_BUZZER);    
+    noTone(pin);    
     delay(50);
-    tone(PIN_BUZZER, 330); 
+    tone(pin, 330); 
     delay(180); //Mi
-    noTone(PIN_BUZZER);    
+    noTone(pin);    
     delay(50);
-    tone(PIN_BUZZER, 392); 
+    tone(pin, 392); 
     delay(350); //Sol
-    noTone(PIN_BUZZER);
+    noTone(pin);
 }
 
 // attention, arroser bientot
 void alarmeArrosage() {
-    tone(PIN_BUZZER, 494); 
+    tone(pin, 494); 
     delay(150); //Si
-    noTone(PIN_BUZZER);    
+    noTone(pin);    
     delay(30);
-    tone(PIN_BUZZER, 440); 
+    tone(pin, 440); 
     delay(150); //La
-    noTone(PIN_BUZZER);    
+    noTone(pin);    
     delay(30);
-    tone(PIN_BUZZER, 392); 
+    tone(pin, 392); 
     delay(150); //Sol
-    noTone(PIN_BUZZER);    
+    noTone(pin);    
     delay(30);
-    tone(PIN_BUZZER, 349); 
+    tone(pin, 349); 
     delay(300); //Fa 
-    noTone(PIN_BUZZER);
+    noTone(pin);
 }
 
 // AU SECOURS !!!!!!!!!!!!
 void alarmeUrgent() {
     for (int i = 0; i < 5; i++) {
-        tone(PIN_BUZZER, 1400); 
+        tone(pin, 1400); 
         delay(120);
-        noTone(PIN_BUZZER);     
+        noTone(pin);     
         delay(60);
     }
     // Sirene finale 
     for (int f = 1400; f > 800; f -= 50) {
-        tone(PIN_BUZZER, f); 
+        tone(pin, f); 
         delay(20);
     }
-    noTone(PIN_BUZZER);
+    noTone(pin);
 }
 
 // Jingle de demarrage 
 void melodieBoot() {
     int notes[] = {262, 294, 330, 349, 392};
     for (int i = 0; i < 5; i++) {
-        tone(PIN_BUZZER, notes[i]); 
+        tone(pin, notes[i]); 
         delay(120);
-        noTone(PIN_BUZZER);         
+        noTone(pin);         
         delay(30);
     }
 }

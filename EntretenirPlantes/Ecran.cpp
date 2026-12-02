@@ -1,6 +1,6 @@
 #include "Ecran.h"
 
-Ecran::Ecran(int pin) : Peripherique(pin) {}
+Ecran::Ecran(int pin, etat e) : Peripherique(pin, e) {}
 
 void Ecran::initialiser() {
     lcd.begin(16, 2); //creer ecrans bonne dimension (16 colonnes et 2 lignes)

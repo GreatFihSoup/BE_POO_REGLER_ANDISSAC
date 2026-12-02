@@ -1,7 +1,7 @@
 #include "CapteurLuminosite.h"
 #include <Arduino.h>
 
-Capteur_luminosite::CapteurLuminosite(int pin) : Capteur(pin) {
+Capteur_luminosite::CapteurLuminosite(int pin, etat e) : Capteur(pin, e) {
     nbMesures = 0;
 }
 

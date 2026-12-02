@@ -1,7 +1,9 @@
 #ifndef ECRAN_H
 #define ECRAN_H
 #include "../Peripherique.h"
-//#include <../rgb_lcd.h>
+#include <arduino.h>
+#include <Wire.h>
+#include "rgb_lcd.h" //partir exemple 
 #include <string>
 using namespace std;
 

@@ -6,9 +6,13 @@ using namespace std;
 class Peripherique {
 protected:
     int pin;    // numero de la broche GPIO de l'ESP32
+    enum etat {
+        INPUT,
+        OUTPUT
+    };
 
 public:
-    Peripherique(int pin);
+    Peripherique(int pin, etat e);
 };
 
 #endif

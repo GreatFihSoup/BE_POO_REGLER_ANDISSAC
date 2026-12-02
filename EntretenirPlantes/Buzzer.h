@@ -5,8 +5,7 @@ class Buzzer : public Peripherique { //est un capteur donc herite de classe capt
 private : 
 
 public:
-    Buzzer(int pin);
-    void initialiser();
+    Buzzer(int pin, etat e);
     void arreter(); 
     void melodieVictoire();
     void alarmeArrosage();

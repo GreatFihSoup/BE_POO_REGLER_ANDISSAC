@@ -2,7 +2,7 @@
 #include <Arduino.h>
 
 // Appelle le constructeur de la classe parent (Capteur)
-CapteurHumidite::CapteurHumidite(int pin) : Capteur(pin) {}
+CapteurHumidite::CapteurHumidite(int pin, etat e) : Capteur(pin, e) {}
 
 void Capteur_humidite::lire() {
     temperature = sht31.getTemperature();
@@ -34,5 +34,8 @@ EtatSeuil Capteur_humidite::VerifierSeuils(float seuilHumidite, float minTemp, f
     if (temperature>maxTemp) {
         return TEMP_HAUTE;         
     }
+    else 
+    {
     return SEUIL_OK; 
+    }
 }
